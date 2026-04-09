@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东富龙技术创新支持平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F3460', // 东富龙主色调-深蓝色
+                        secondary: '#1A73E8', // 辅助色-蓝色
+                        accent: '#34A853', // 强调色-绿色
+                        dark: '#1E293B', // 深色
+                        light: '#F8FAFC', // 浅色
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+            }
+
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-light text-dark">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+        <nav class="bg-white/90 backdrop-blur-md shadow-md">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center">
+                        <a href="#" class="flex items-center">
+                            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/64b4a44046754c0ca8361e8490ecc3af~tplv-a9rns2rl98-image.image?rk3s=8e244e95&rrcfp=e75484ac&x-expires=1751544028&x-signature=4Dz28NaNwAGFkqGr75Mm%2BciL0ic%3D"
+                                alt="东富龙TOFFLON" class="h-10 w-auto">
+                        </a>
+                    </div>
+
+                    <!-- 桌面导航菜单 -->
+                    <div class="hidden md:flex items-center space-x-1">
+                        <!-- 平台概述 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                平台概述
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#overview" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">平台介绍</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 知识天地 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                知识天地
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#knowledge-upload" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">上传</a>
+                                    <a href="#knowledge-download" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">下载</a>
+                                    <a href="#knowledge-search" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">搜索</a>
+                                    <a href="#knowledge-graph" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">智能知识图谱</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 前沿情报 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                前沿情报
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <button class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom dropdown-trigger">
+                                        多源数据整合
+                                        <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                                    </button>
+                                    <div class="nested-dropdown hidden absolute left-full top-0 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left scale-95 group-hover:scale-100">
+                                        <div class="py-1" role="menu">
+                                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom"
+                                                id="sipo-data">国知局数据</a>
+                                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">竞争对手数据</a>
+                                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">论文数据</a>
+                                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">专业论坛</a>
+                                        </div>
+                                    </div>
+                                    <a href="#intelligence-analysis" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">智能分析</a>
+                                    <a href="#intelligence-visualization" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">可视化展示</a>
+                                    <a href="#intelligence-deep" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">深度分析</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 产品管理 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                产品管理
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#product-difference" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">技术差异分析</a>
+                                    <a href="#product-market" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">市场数据融合</a>
+                                    <a href="#product-quality" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">质量闭环管理</a>
+                                    <a href="#product-simulation" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">技术模拟推演</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 研发管理 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                研发管理
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom"
+                                        id="rnd-progress">研发进度管理</a>
+                                    <a href="#rnd-cost" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">成本精细化管理</a>
+                                    <a href="#rnd-process" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">研发过程管理</a>
+                                    <a href="#rnd-results" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">成果全周期管理</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 小核酸平台 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                小核酸平台
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">实验(实践)数据共享</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">展机&实验平台共享</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 技术支持 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                技术支持
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#support-qa" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">协同解答平台</a>
+                                    <a href="#support-search" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">智能检索体系</a>
+                                    <a href="#support-ai" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">AI辅助决策</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 保障体系 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                保障体系
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#security-data" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">数据安全</a>
+                                    <a href="#security-optimization" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">持续优化建议</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户菜单 -->
+                        <div class="relative group">
+                            <button class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:text-secondary transition-custom">
+                                <i class="fa fa-user-circle mr-1"></i> 登录/登出/注册
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                                <div class="py-1" role="menu">
+                                    <a href="#login" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">登录</a>
+                                    <a href="#logout" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">登出</a>
+                                    <a href="#register" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">注册</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 移动端菜单按钮 -->
+                    <div class="md:hidden flex items-center">
+                        <button type="button" class="mobile-menu-button" id="mobile-menu-button">
+                            <i class="fa fa-bars text-primary text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div class="md:hidden hidden mobile-menu" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <!-- 平台概述 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            平台概述
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#overview" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">平台介绍</a>
+                        </div>
+                    </div>
+
+                    <!-- 知识天地 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            知识天地
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#knowledge-upload" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">上传</a>
+                            <a href="#knowledge-download" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">下载</a>
+                            <a href="#knowledge-search" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">搜索</a>
+                            <a href="#knowledge-graph" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">智能知识图谱</a>
+                        </div>
+                    </div>
+
+                    <!-- 前沿情报 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            前沿情报
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <button class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom dropdown-trigger">
+                                多源数据整合
+                                <i class="fa fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="nested-dropdown hidden px-4 py-2 space-y-1">
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom"
+                                    id="sipo-data-mobile">国知局数据</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">竞争对手数据</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">论文数据</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">专业论坛</a>
+                            </div>
+                            <a href="#intelligence-analysis" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">智能分析</a>
+                            <a href="#intelligence-visualization" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">可视化展示</a>
+                            <a href="#intelligence-deep" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">深度分析</a>
+                        </div>
+                    </div>
+
+                    <!-- 产品管理 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            产品管理
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#product-difference" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">技术差异分析</a>
+                            <a href="#product-market" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">市场数据融合</a>
+                            <a href="#product-quality" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">质量闭环管理</a>
+                            <a href="#product-simulation" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">技术模拟推演</a>
+                        </div>
+                    </div>
+
+                    <!-- 研发管理 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            研发管理
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom"
+                                id="rnd-progress-mobile">研发进度管理</a>
+                            <a href="#rnd-cost" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">成本精细化管理</a>
+                            <a href="#rnd-process" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">研发过程管理</a>
+                            <a href="#rnd-results" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">成果全周期管理</a>
+                        </div>
+                    </div>
+
+                    <!-- 小核酸平台 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            小核酸平台
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">实验(实践)数据共享</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">展机&实验平台共享</a>
+                        </div>
+                    </div>
+
+                    <!-- 技术支持 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            技术支持
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#support-qa" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">协同解答平台</a>
+                            <a href="#support-search" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">智能检索体系</a>
+                            <a href="#support-ai" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">AI辅助决策</a>
+                        </div>
+                    </div>
+
+                    <!-- 保障体系 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            保障体系
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#security-data" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">数据安全</a>
+                            <a href="#security-optimization" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">持续优化建议</a>
+                        </div>
+                    </div>
+
+                    <!-- 用户菜单 -->
+                    <div class="mobile-dropdown">
+                        <button class="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium text-primary hover:text-secondary transition-custom">
+                            <i class="fa fa-user-circle mr-1"></i> 登录/登出/注册
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden px-4 py-2 space-y-1">
+                            <a href="#login" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">登录</a>
+                            <a href="#logout" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">登出</a>
+                            <a href="#register" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary transition-custom">注册</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 英雄区域 (中间背景图片和搜索框) -->
+    <section class="relative h-[70vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/fc96faed27d743268677c610c22d2fbb~tplv-a9rns2rl98-image.image?rk3s=8e244e95&rrcfp=e75484ac&x-expires=1751544103&x-signature=sByeWQJ7dHPaEoBbSi46MLALlxg%3D"
+                alt="东富龙大厦" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/70 to-dark/50"></div>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-white mb-6 leading-tight text-shadow-lg">
+                全方位技术创新支持环境
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.5rem)] text-white/90 mb-10 max-w-3xl mx-auto text-shadow">
+                加速创新 · 提升竞争力 · 推动产业升级
+            </p>
+
+            <!-- 搜索框 -->
+            <div class="max-w-3xl mx-auto">
+                <div class="relative">
+                    <input type="text" placeholder="搜索技术文档、情报、案例..." class="w-full px-6 py-4 rounded-full text-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-secondary transition-custom">
+                    <button class="absolute right-2 top-2 bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-full transition-custom">
+                        <i class="fa fa-search mr-2"></i>搜索
+                    </button>
+                </div>
+                <p class="text-white/80 mt-4 text-sm">热门搜索: <a href="#" class="hover:underline">智能制造</a> · <a href="#"
+                        class="hover:underline">生物医药</a> · <a href="#" class="hover:underline">新能源</a></p>
+            </div>
+        </div>
+
+        <!-- 滚动提示 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fa fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- 平台内容区域 -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- 平台概述 -->
+        <section id="overview" class="py-16 scroll-mt-24">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-8 text-center">平台概述</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-dark mb-4">全方位技术创新支持环境</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        东富龙技术创新支持平台致力于为企业提供从研发到商业化的全周期技术支持，通过整合内外部资源，构建高效协同的创新生态系统。
+                    </p>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        平台集成了先进的知识管理、情报分析、产品研发和技术支持工具，帮助企业加速创新进程，提升核心竞争力，推动产业升级。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-3xl font-bold text-secondary mb-2">1000+</div>
+                            <div class="text-gray-600">技术专家在线</div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-3xl font-bold text-secondary mb-2">5000+</div>
+                            <div class="text-gray-600">专业知识库</div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-3xl font-bold text-secondary mb-2">98%</div>
+                            <div class="text-gray-600">问题解决率</div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-3xl font-bold text-secondary mb-2">30%</div>
+                            <div class="text-gray-600">研发周期缩短</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/800/600?random=3" alt="平台概览" class="rounded-lg shadow-xl w-full h-auto">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 p-3 rounded-full mr-3">
+                                <i class="fa fa-rocket text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-dark">加速创新突破</div>
+                                <div class="text-sm text-gray-500">缩短研发周期30%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识天地 -->
+        <section id="knowledge" class="py-16 scroll-mt-24 bg-gray-50">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-8 text-center">知识天地</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 上传 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom group">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-custom">
+                        <i class="fa fa-cloud-upload text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">上传</h3>
+                    <p class="text-gray-600 mb-4">支持多格式文件上传（文档、视频、图纸），提供断点续传功能，确保大文件传输稳定性。</p>
+                    <div class="mt-4">
+                        <a href="#" class="text-secondary hover:text-secondary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 下载 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom group">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-custom">
+                        <i class="fa fa-cloud-download text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">下载</h3>
+                    <p class="text-gray-600 mb-4">高速下载通道，支持批量下载和版本管理，确保获取最新技术资料。</p>
+                    <div class="mt-4">
+                        <a href="#" class="text-secondary hover:text-secondary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 搜索 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom group">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-custom">
+                        <i class="fa fa-search text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">智能搜索</h3>
+                    <p class="text-gray-600 mb-4">基于AI的智能检索体系，支持语义搜索和跨平台检索，快速定位所需知识。</p>
+                    <div class="mt-4">
+                        <a href="#" class="text-secondary hover:text-secondary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 知识图谱 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom group">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-custom">
+                        <i class="fa fa-sitemap text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">知识图谱</h3>
+                    <p class="text-gray-600 mb-4">基于NLP技术构建的技术关联图谱，直观展示技术领域关系，辅助技术创新决策。</p>
+                    <div class="mt-4">
+                        <a href="#" class="text-secondary hover:text-secondary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 前沿情报 -->
+        <section id="intelligence" class="py-16 scroll-mt-24">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-8 text-center">前沿情报</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-dark mb-4">多源数据整合</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        平台整合国知局、行业数据库、学术论文库等多渠道数据来源，通过网络爬虫技术定期获取最新专利、行业资讯和技术报告，为企业提供全面的技术情报支持。
+                    </p>
+                    <div class="relative bg-blue-50 p-6 rounded-lg">
+                        <div class="absolute -left-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center">
+                            <i class="fa fa-check text-white text-xs"></i>
+                        </div>
+                        <p class="text-gray-700 pl-4">每日更新1000+条技术情报</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
